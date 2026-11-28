@@ -231,24 +231,82 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EAF8FA}
                 : (d.getMonth()===0) ? 'season-ww' : '';
     var root=st.firstElementChild; if(cls && root) root.classList.add(cls);
   })();
-  // Clock-synced loops (e.g. Christmas chase lights running along the whole wall): data-sync="period,offset".
-  [].forEach.call(document.querySelectorAll('[data-sync]'), function(e){
-    var v=e.getAttribute('data-sync').split(','), P2=+v[0], o=+v[1], t=((Date.now()/1000-o)%P2+P2)%P2;
-    var val=(-t).toFixed(3)+'s', parts=(e.style.animationDelay||'').split(',');
-    if(parts.length>1){ parts[parts.length-1]=val; e.style.animationDelay=parts.join(','); } else e.style.animationDelay=val;
-  });
   // Scheduled removals: anything with data-until="YYYY-MM-DD" disappears from that date (e.g. NEW badges).
   [].forEach.call(document.querySelectorAll('[data-until]'), function(e){
     if(new Date() >= new Date(e.getAttribute('data-until')+'T00:00:00')) e.parentNode.removeChild(e);
   });
-  // Sparkle wave: every TV follows the wall clock, so screens 1-6 sparkle in turn every 3 minutes.
-  // data-gap: seconds between neighbouring TVs for things that travel across the wall (sleigh 2.43s, gusts 1.73s),
-  // so the object leaves one screen just as it enters the next.
-  var P=180, GAP=1.0;
-  [].forEach.call(document.querySelectorAll('[data-wave]'), function(e){
-    var n=+e.getAttribute('data-wave'), Pw=+e.getAttribute('data-period')||P, G=+e.getAttribute('data-gap')||GAP, t=((Date.now()/1000-(n-1)*G)%Pw+Pw)%Pw;
-    e.style.animationDelay=(-t).toFixed(2)+'s';
+  // ---- Wall clock. Every TV runs its timed effects (sleigh, light chase, ripples, gusts, fireworks, snowman)
+  // from internet time - the web server's clock - not from its own clock, so the six TVs stay in step even
+  // if an onn's clock is a few seconds out. Each TV re-lines itself up every minute so nothing drifts.
+  //   data-sync="period,offset"  loop on the wall clock (only the element's last animation is synced)
+  //   data-wave="N" (+data-period, +data-gap)  screen N runs (N-1)*gap seconds after screen 1
+  //   ?clock=1  shows the synced clock in the corner, to check the TVs against each other
+  var OFF=0, SRC='this TV’s own clock';           // OFF = internet time minus this TV's clock (ms)
+  function now(){ return Date.now()+OFF; }
+  var P=180, GAP=1.0, synced=[];
+  [].forEach.call(document.querySelectorAll('[data-sync]'), function(e){
+    var v=e.getAttribute('data-sync').split(','); synced.push({e:e, P:+v[0], o:+v[1], last:true});
   });
+  [].forEach.call(document.querySelectorAll('[data-wave]'), function(e){
+    var n=+e.getAttribute('data-wave');
+    synced.push({e:e, P:+e.getAttribute('data-period')||P, o:(n-1)*(+e.getAttribute('data-gap')||GAP), last:false});
+  });
+  function setDelays(){   // first pass with CSS delays (works on any browser)
+    var s=now()/1000;
+    synced.forEach(function(x){
+      var t=((s-x.o)%x.P+x.P)%x.P, val=(-t).toFixed(3)+'s', e=x.e, parts=(e.style.animationDelay||'').split(',');
+      if(x.last && parts.length>1){ parts[parts.length-1]=val; e.style.animationDelay=parts.join(','); }
+      else e.style.animationDelay=val;
+    });
+  }
+  function align(){       // exact pass: put each running animation at the right moment of its loop
+    var s=now();
+    synced.forEach(function(x){
+      if(!x.e.getAnimations) return;
+      var an=x.e.getAnimations(); if(!an.length) return;      // hidden (other season) -> nothing running
+      if(x.last) an=[an[an.length-1]];
+      var Pm=x.P*1000, want=((s-x.o*1000)%Pm+Pm)%Pm;
+      an.forEach(function(a){
+        try{ var d=+(a.effect.getTiming().delay)||0, c=((want+d)%Pm+Pm)%Pm; while(c-d<0) c+=Pm; a.currentTime=c; }catch(err){}
+      });
+    });
+  }
+  function syncServer(done){  // read the web server's clock from the Date header of a few quick requests
+    if(!window.fetch || location.protocol.indexOf('http')!==0){ done(); return; }
+    var lo=-Infinity, hi=Infinity, n=0;
+    function probe(){
+      var t0=Date.now();
+      fetch(location.pathname+'?z='+t0+'.'+Math.floor(Math.random()*1e6), {method:'HEAD', cache:'no-store'}).then(function(r){
+        var t1=Date.now(), S=Date.parse(r.headers.get('Date')||'');
+        if(!isNaN(S) && t1-t0<1500){ lo=Math.max(lo,S-t1); hi=Math.min(hi,S+1000-t0); }
+        next();
+      }, next);
+    }
+    function next(){
+      n++;
+      if(n<14 && !(hi-lo<150)) { setTimeout(probe, 170); return; }
+      if(lo<=hi && hi-lo<1200 && Math.abs(lo)<6*3600e3){ OFF=(lo+hi)/2; SRC='internet time'; }
+      done();
+    }
+    probe();
+  }
+  setDelays();
+  (window.requestAnimationFrame||setTimeout)(function(){ align(); });
+  syncServer(function(){ setDelays(); align(); });
+  setInterval(align, 60*1000);
+  setInterval(function(){ syncServer(align); }, 5*60*1000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) align(); });
+  if(/[?&]clock=1/.test(location.search)){
+    var ck=document.createElement('div');
+    ck.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(0,0,0,.82);color:#7CFFB0;font:700 44px/1.15 monospace;padding:10px 18px;border-radius:12px;white-space:pre';
+    document.body.appendChild(ck);
+    var p2=function(v){ return (v<10?'0':'')+v; };
+    setInterval(function(){
+      var d=new Date(now()), dev=-OFF/1000;
+      ck.textContent=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+'.'+Math.floor(d.getMilliseconds()/100)
+        +'\n'+(SRC==='internet time' ? 'TV clock '+(Math.abs(dev)<0.05 ? 'spot on' : Math.abs(dev).toFixed(1)+'s '+(dev>0?'fast':'slow')) : 'using '+SRC);
+    }, 50);
+  }
   // Pick up menu changes automatically: reload every 15 minutes.
   setTimeout(function(){ location.reload(); }, 15*60*1000);
 })();
