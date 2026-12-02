@@ -91,16 +91,18 @@ html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
   fit(); setInterval(fit, 1000);
   // Seasonal themes: Thanksgiving Nov 1 - Thanksgiving Day; Christmas from the day after Thanksgiving to Dec 26;
   // New Year Jan 1 - Jan 10; Winter Wonderland Jan 11 - Jan 31;
-  // Valentine's Day Feb 1 - Feb 14. ?season=tg / xmas / ny / winter / valentine / off to force.
+  // Valentine's Day Feb 1 - Feb 14; St Patrick's Day Mar 1 - Mar 17.
+  // ?season=tg / xmas / ny / winter / valentine / stpatricks / off to force.
   (function(){{
     var d=new Date(), first=new Date(d.getFullYear(),10,1).getDay(), tday=1+((4-first+7)%7)+21;
     var q=(location.search.match(/season=([a-z]+)/)||[])[1];
-    var cls = q ? (q==='tg' ? 'season-tg' : q==='xmas' ? 'season-xmas' : q==='ny' ? 'season-ny' : q==='winter' ? 'season-ww' : q==='valentine' ? 'season-vd' : '')
+    var cls = q ? (q==='tg' ? 'season-tg' : q==='xmas' ? 'season-xmas' : q==='ny' ? 'season-ny' : q==='winter' ? 'season-ww' : q==='valentine' ? 'season-vd' : q==='stpatricks' ? 'season-sp' : '')
                 : (d.getMonth()===10 && d.getDate()<=tday) ? 'season-tg'
                 : ((d.getMonth()===10 && d.getDate()>tday) || (d.getMonth()===11 && d.getDate()<=26)) ? 'season-xmas'
                 : (d.getMonth()===0 && d.getDate()<=10) ? 'season-ny'
                 : (d.getMonth()===0) ? 'season-ww'
-                : (d.getMonth()===1 && d.getDate()<=14) ? 'season-vd' : '';
+                : (d.getMonth()===1 && d.getDate()<=14) ? 'season-vd'
+                : (d.getMonth()===2 && d.getDate()<=17) ? 'season-sp' : '';
     var root=st.firstElementChild; if(cls && root) root.classList.add(cls);
   }})();
   // Scheduled removals: anything with data-until="YYYY-MM-DD" disappears from that date (e.g. NEW badges).

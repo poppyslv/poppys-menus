@@ -12,7 +12,8 @@ SEASONS = [('T', 'thanksgivingPreview', 'Thanksgiving', 'Thanksgiving – automa
            ('X', 'christmasPreview', 'Christmas', 'Christmas – automatic from the day after Thanksgiving to Dec 26'),
            ('N', 'newYearPreview', 'New Year', 'New Year – automatic Jan 1 to Jan 10'),
            ('W', 'winterPreview', 'Winter', 'Winter Wonderland – automatic Jan 11 to Jan 31'),
-           ('V', 'valentinePreview', 'Valentine', 'Valentine’s Day – automatic Feb 1 to Feb 14')]
+           ('V', 'valentinePreview', 'Valentine', 'Valentine’s Day – automatic Feb 1 to Feb 14'),
+           ('P', 'stPatricksPreview', 'St Patrick', 'St Patrick’s Day – automatic Mar 1 to Mar 17')]
 LABEL = {p: l for _, p, l, _ in SEASONS}
 
 def switch_on(s, prop):
