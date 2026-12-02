@@ -1,0 +1,190 @@
+"""Convert a Claude Design .dc.html artboard into a standalone full-screen TV page.
+
+usage: dc2tv.py <in.dc.html> <out/index.html> <page title> [images_prefix]
+The 1920x1080 design is scaled to fill the screen (letterboxed in its own
+background colour), forced light so Android/WebView dark mode can't recolour it.
+"""
+import re, sys
+
+BLOBS = {
+    '294bd98f49ef0c59fe7239dc7a54f3e5': 'poppys-logo.png',
+    '4be2457605d0f8ee439c0fea689a4341': 'banana-smile.webp',
+    'a2daa7ab4556f541a7b00d5eb26515f8': 'banana-split.webp',
+    'abc263dfc4f88849e05867e9ee5e557e': 'bananarama.webp',
+    '470acf3f5263b6a0bada1ea37b4a2076': 'churro-delight.webp',
+    '66745c0644b7f0be0417c90d222a9982': 'cookie-monster.webp',
+    '3a0e37c815828af5aa2930e8e55087a9': 'cookie-sandwich.webp',
+    'af220380da0f892970f0ec90b8d4d05a': 'dubai-strawberries.webp',
+    '07bde5459553d143f3b00769bfd982bf': 'frozen-banana-treats.webp',
+    '72e523beecee76167f4babd588d4d56c': 'mangonada.webp',
+    'fae978c76144907d66975ef361a94192': 'mint-fudge-brownie.webp',
+    '976a056764e68d38450dc2558e19908b': 'spicy-mexican.webp',
+    '60a7d344e7d819c7e372e0d57aa805f0': 'strawberry-bliss.webp',
+    'd5aa875dcf611520c8c0b64b351b219e': 'turtle.webp',
+    '05c1a095dbc1de4dae521617911927ec': 'cake-cookies-n-cream.webp',
+    '0186d5d5ce6316e0fcdc8d2095fedea0': 'cake-strawberry-lover.webp',
+    '5dbfb4d19cdedd1ac201683af877ef4c': 'cake-banana-cream-pie.webp',
+    'c650b4965136f30900911cab12615ecf': 'cake-death-by-chocolate.webp',
+    'd84d4c961ce829c8a14aeda50bfb98a6': 'cake-hazelnut-dream.webp',
+    'e831b6192efc763d8822efcdec5aa45a': 'mini-donuts.webp',
+    '123554f08755d4ae68384a31984ffeff': 'churros.webp',
+}
+# Same photos copied into the Sweet Shop canvas (new ids)
+for _o,_n in {"294bd98f49ef0c59fe7239dc7a54f3e5": "e3c8c58590e8f6a30103ec97423792c6", "3a0e37c815828af5aa2930e8e55087a9": "b48feee867bcdda1b76ddb12a604e5f0", "af220380da0f892970f0ec90b8d4d05a": "a1d7d7fd03507bac1c10f676ff43fede", "976a056764e68d38450dc2558e19908b": "11ea0ab96efaba57ae587ddb0265bc38", "a2daa7ab4556f541a7b00d5eb26515f8": "cb2f41b94917240a663ad3d6c3d65bee", "abc263dfc4f88849e05867e9ee5e557e": "193e7922200dc6cf12de569fa8ecc868", "66745c0644b7f0be0417c90d222a9982": "7e9a5b8b07e7e487ff94f56a2a750a44", "fae978c76144907d66975ef361a94192": "9eb620d311c6f9fda11548e97f64c477", "60a7d344e7d819c7e372e0d57aa805f0": "37f5173a156428c83bd7305274de711b", "470acf3f5263b6a0bada1ea37b4a2076": "222398cb241fc8063899283ffb3c565d", "d5aa875dcf611520c8c0b64b351b219e": "30c93165d0818879f3a258765a8610c7", "05c1a095dbc1de4dae521617911927ec": "b5e6a28a9d2403baa80eca611acacdea", "0186d5d5ce6316e0fcdc8d2095fedea0": "101292ecaaf8b76e5853a9804fba124d", "5dbfb4d19cdedd1ac201683af877ef4c": "d610fdbed95fd1811cbe5d7898f2be53", "c650b4965136f30900911cab12615ecf": "b2e185a3507936a5af39851e5d121a2a", "d84d4c961ce829c8a14aeda50bfb98a6": "391a8eb86f3376732bb61246fdd1b53c", "e831b6192efc763d8822efcdec5aa45a": "096f23c0d6a532fba3205719fc8d3099", "123554f08755d4ae68384a31984ffeff": "c4dc89bf5f6049878fe4a3f49a5541b4", "72e523beecee76167f4babd588d4d56c": "0afd47336730179da525ebc49588de3d", "4be2457605d0f8ee439c0fea689a4341": "9637561e62f0023334136c23ee685a09", "07bde5459553d143f3b00769bfd982bf": "6d7c3f5de02c2491fdb6e4aa8528ce14"}.items():
+    BLOBS[_n]=BLOBS[_o]
+
+BLOBS['a2f48808c45454c22beac51e61d04372']='churrito-bites.webp'
+
+BLOBS['6b78744070a567a42506062879d9d1bf']='yopup.webp'
+
+BLOBS['be4bb605f85ec7385ab50e393ab089c9']='affogato.webp'
+
+src, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
+prefix = sys.argv[4] if len(sys.argv) > 4 else '../images/'
+html = open(src, encoding='utf-8').read()
+body = html[html.index('<x-dc>') + 6: html.rindex('</x-dc>')]
+helmet = re.search(r'<helmet>(.*?)</helmet>', body, re.S).group(1)
+body = re.sub(r'<helmet>.*?</helmet>', '', body, flags=re.S).strip()
+body = body.replace('{{motionClass}}', 'motion-on')
+body = body.replace('{{seasonClass}}', '')
+assert '{{' not in body, 'unresolved template hole'
+missing = set(re.findall(r'/_blob/([0-9a-f]{32})', body)) - set(BLOBS)
+assert not missing, f'unknown images: {missing}'
+body = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: prefix + BLOBS[m.group(1)], body)
+bg = re.search(r'background:\s*(#[0-9A-Fa-f]{6})', body).group(1)
+helmet = helmet.replace('body{margin:0}', '')
+
+page = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>{title}</title>
+{helmet.strip()}
+<style>
+:root{{color-scheme:only light}}
+html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
+.stage{{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;transform:translate(-50%,-50%) scale(.5)}}
+@media (prefers-reduced-motion: reduce){{.motion-on *{{animation:none!important}}}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+{body}
+</div>
+<script>
+(function(){{
+  var st=document.getElementById('stage'), last='';
+  function fit(){{
+    var de=document.documentElement, vv=window.visualViewport;
+    var w=Math.min(de.clientWidth||window.innerWidth, vv?vv.width:1e9, window.innerWidth||1e9);
+    var h=Math.min(de.clientHeight||window.innerHeight, vv?vv.height:1e9, window.innerHeight||1e9);
+    if(!w||!h) return;
+    // ?fit=95 shrinks the menu to 95% to undo TV overscan (edges cut off); default 100.
+    var f=parseFloat((location.search.match(/[?&]fit=([0-9.]+)/)||[])[1])||100;
+    var s=Math.min(w/1920, h/1080)*Math.min(Math.max(f,50),100)/100, v=s.toFixed(4);
+    if(v!==last){{ last=v; st.style.transform='translate(-50%,-50%) scale('+v+')'; }}
+  }}
+  window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  fit(); setInterval(fit, 1000);
+  // Seasonal themes: Thanksgiving Nov 1 - Thanksgiving Day; Christmas from the day after Thanksgiving to Dec 26;
+  // New Year Jan 1 - Jan 10; Winter Wonderland Jan 11 - Jan 31;
+  // Valentine's Day Feb 1 - Feb 14. ?season=tg / xmas / ny / winter / valentine / off to force.
+  (function(){{
+    var d=new Date(), first=new Date(d.getFullYear(),10,1).getDay(), tday=1+((4-first+7)%7)+21;
+    var q=(location.search.match(/season=([a-z]+)/)||[])[1];
+    var cls = q ? (q==='tg' ? 'season-tg' : q==='xmas' ? 'season-xmas' : q==='ny' ? 'season-ny' : q==='winter' ? 'season-ww' : q==='valentine' ? 'season-vd' : '')
+                : (d.getMonth()===10 && d.getDate()<=tday) ? 'season-tg'
+                : ((d.getMonth()===10 && d.getDate()>tday) || (d.getMonth()===11 && d.getDate()<=26)) ? 'season-xmas'
+                : (d.getMonth()===0 && d.getDate()<=10) ? 'season-ny'
+                : (d.getMonth()===0) ? 'season-ww'
+                : (d.getMonth()===1 && d.getDate()<=14) ? 'season-vd' : '';
+    var root=st.firstElementChild; if(cls && root) root.classList.add(cls);
+  }})();
+  // Scheduled removals: anything with data-until="YYYY-MM-DD" disappears from that date (e.g. NEW badges).
+  [].forEach.call(document.querySelectorAll('[data-until]'), function(e){{
+    if(new Date() >= new Date(e.getAttribute('data-until')+'T00:00:00')) e.parentNode.removeChild(e);
+  }});
+  // ---- Wall clock. Every TV runs its timed effects (sleigh, light chase, ripples, gusts, fireworks, snowman)
+  // from internet time - the web server's clock - not from its own clock, so the six TVs stay in step even
+  // if an onn's clock is a few seconds out. Each TV re-lines itself up every minute so nothing drifts.
+  //   data-sync="period,offset"  loop on the wall clock (only the element's last animation is synced)
+  //   data-wave="N" (+data-period, +data-gap)  screen N runs (N-1)*gap seconds after screen 1
+  //   ?clock=1  shows the synced clock in the corner, to check the TVs against each other
+  var OFF=0, SRC='this TV’s own clock';           // OFF = internet time minus this TV's clock (ms)
+  function now(){{ return Date.now()+OFF; }}
+  var P=180, GAP=1.0, synced=[];
+  [].forEach.call(document.querySelectorAll('[data-sync]'), function(e){{
+    var v=e.getAttribute('data-sync').split(','); synced.push({{e:e, P:+v[0], o:+v[1], last:true}});
+  }});
+  [].forEach.call(document.querySelectorAll('[data-wave]'), function(e){{
+    var n=+e.getAttribute('data-wave');
+    synced.push({{e:e, P:+e.getAttribute('data-period')||P, o:(n-1)*(+e.getAttribute('data-gap')||GAP), last:false}});
+  }});
+  function setDelays(){{   // first pass with CSS delays (works on any browser)
+    var s=now()/1000;
+    synced.forEach(function(x){{
+      var t=((s-x.o)%x.P+x.P)%x.P, val=(-t).toFixed(3)+'s', e=x.e, parts=(e.style.animationDelay||'').split(',');
+      if(x.last && parts.length>1){{ parts[parts.length-1]=val; e.style.animationDelay=parts.join(','); }}
+      else e.style.animationDelay=val;
+    }});
+  }}
+  function align(){{       // exact pass: put each running animation at the right moment of its loop
+    var s=now();
+    synced.forEach(function(x){{
+      if(!x.e.getAnimations) return;
+      var an=x.e.getAnimations(); if(!an.length) return;      // hidden (other season) -> nothing running
+      if(x.last) an=[an[an.length-1]];
+      var Pm=x.P*1000, want=((s-x.o*1000)%Pm+Pm)%Pm;
+      an.forEach(function(a){{
+        try{{ var d=+(a.effect.getTiming().delay)||0, c=((want+d)%Pm+Pm)%Pm; while(c-d<0) c+=Pm; a.currentTime=c; }}catch(err){{}}
+      }});
+    }});
+  }}
+  function syncServer(done){{  // read the web server's clock from the Date header of a few quick requests
+    if(!window.fetch || location.protocol.indexOf('http')!==0){{ done(); return; }}
+    var lo=-Infinity, hi=Infinity, n=0;
+    function probe(){{
+      var t0=Date.now();
+      fetch(location.pathname+'?z='+t0+'.'+Math.floor(Math.random()*1e6), {{method:'HEAD', cache:'no-store'}}).then(function(r){{
+        var t1=Date.now(), S=Date.parse(r.headers.get('Date')||'');
+        if(!isNaN(S) && t1-t0<1500){{ lo=Math.max(lo,S-t1); hi=Math.min(hi,S+1000-t0); }}
+        next();
+      }}, next);
+    }}
+    function next(){{
+      n++;
+      if(n<14 && !(hi-lo<150)) {{ setTimeout(probe, 170); return; }}
+      if(lo<=hi && hi-lo<1200 && Math.abs(lo)<6*3600e3){{ OFF=(lo+hi)/2; SRC='internet time'; }}
+      done();
+    }}
+    probe();
+  }}
+  setDelays();
+  (window.requestAnimationFrame||setTimeout)(function(){{ align(); }});
+  syncServer(function(){{ setDelays(); align(); }});
+  setInterval(align, 60*1000);
+  setInterval(function(){{ syncServer(align); }}, 5*60*1000);
+  document.addEventListener('visibilitychange', function(){{ if(!document.hidden) align(); }});
+  if(/[?&]clock=1/.test(location.search)){{
+    var ck=document.createElement('div');
+    ck.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(0,0,0,.82);color:#7CFFB0;font:700 44px/1.15 monospace;padding:10px 18px;border-radius:12px;white-space:pre';
+    document.body.appendChild(ck);
+    var p2=function(v){{ return (v<10?'0':'')+v; }};
+    setInterval(function(){{
+      var d=new Date(now()), dev=-OFF/1000;
+      ck.textContent=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+'.'+Math.floor(d.getMilliseconds()/100)
+        +'\\n'+(SRC==='internet time' ? 'TV clock '+(Math.abs(dev)<0.05 ? 'spot on' : Math.abs(dev).toFixed(1)+'s '+(dev>0?'fast':'slow')) : 'using '+SRC);
+    }}, 50);
+  }}
+  // Pick up menu changes automatically: reload every 15 minutes.
+  setTimeout(function(){{ location.reload(); }}, 15*60*1000);
+}})();
+</script>
+</body>
+</html>
+'''
+open(out, 'w', encoding='utf-8').write(page)
+print('wrote', out, len(page), 'bytes; background', bg)
