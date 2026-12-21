@@ -133,7 +133,8 @@ html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
       else e.style.animationDelay=val;
     }});
   }}
-  function align(){{       // exact pass: put each running animation at the right moment of its loop
+  function align(force){{  // exact pass: put each running animation at the right moment of its loop
+    // fly-bys (wallfly) are never nudged while one is on screen or about to fly, except on the first pass
     var s=now();
     synced.forEach(function(x){{
       if(!x.e.getAnimations) return;
@@ -141,7 +142,9 @@ html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
       if(x.last) an=[an[an.length-1]];
       var Pm=x.P*1000, want=((s-x.o*1000)%Pm+Pm)%Pm;
       an.forEach(function(a){{
-        try{{ var d=+(a.effect.getTiming().delay)||0, c=((want+d)%Pm+Pm)%Pm; while(c-d<0) c+=Pm; a.currentTime=c; }}catch(err){{}}
+        try{{ var d=+(a.effect.getTiming().delay)||0;
+          if(!force && a.animationName==='wallfly'){{ var cur=((a.currentTime-d)%Pm+Pm)%Pm; if(cur<7000 || want<7000 || cur>Pm-1000 || want>Pm-1000) return; }}
+          var c=((want+d)%Pm+Pm)%Pm; while(c-d<0) c+=Pm; a.currentTime=c; }}catch(err){{}}
       }});
     }});
   }}
@@ -165,11 +168,11 @@ html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
     probe();
   }}
   setDelays();
-  (window.requestAnimationFrame||setTimeout)(function(){{ align(); }});
-  syncServer(function(){{ setDelays(); align(); }});
+  (window.requestAnimationFrame||setTimeout)(function(){{ align(true); }});
+  syncServer(function(){{ setDelays(); align(true); }});
   setInterval(align, 60*1000);
   setInterval(function(){{ syncServer(align); }}, 5*60*1000);
-  document.addEventListener('visibilitychange', function(){{ if(!document.hidden) align(); }});
+  document.addEventListener('visibilitychange', function(){{ if(!document.hidden) align(true); }});
   if(/[?&]clock=1/.test(location.search)){{
     var ck=document.createElement('div');
     ck.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:rgba(0,0,0,.82);color:#7CFFB0;font:700 44px/1.15 monospace;padding:10px 18px;border-radius:12px;white-space:pre';
