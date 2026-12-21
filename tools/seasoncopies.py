@@ -9,8 +9,8 @@ d = 'sweetshop/project/'
 M = [('M1-IceCream', 'Ice Cream'), ('M2-Sundaes', 'Specialty Sundaes'), ('M3-Treats', 'Treats'),
      ('M4-Cakes', 'Ice Cream Cakes'), ('M5-HotFresh', 'Hot Stuff'), ('M6-Drinks', 'Drinks')]
 SEASONS = [('T', 'thanksgivingPreview', 'Thanksgiving', 'Thanksgiving – automatic Nov 1 to Thanksgiving Day'),
-           ('X', 'christmasPreview', 'Christmas', 'Christmas – automatic from the day after Thanksgiving to Dec 26'),
-           ('N', 'newYearPreview', 'New Year', 'New Year – automatic Jan 1 to Jan 10'),
+           ('X', 'christmasPreview', 'Christmas', 'Christmas – automatic from the day after Thanksgiving to Dec 19'),
+           ('N', 'newYearPreview', 'New Year', 'New Year – automatic Dec 20 to Jan 10'),
            ('W', 'winterPreview', 'Winter', 'Winter Wonderland – automatic Jan 11 to Jan 31'),
            ('V', 'valentinePreview', 'Valentine', 'Valentine’s Day – automatic Feb 1 to Feb 14'),
            ('P', 'stPatricksPreview', 'St Patrick', 'St Patrick’s Day – automatic Mar 1 to Mar 17')]
