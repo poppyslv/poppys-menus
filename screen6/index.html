@@ -194,10 +194,10 @@ article:nth-of-type(2)::after{animation-delay:.7s}article:nth-of-type(3)::after{
 .ny-plane{position:absolute;left:0px;top:110px;width:900px;height:160px;transform:translate(-1000px,15px);animation:wallfly 120s linear infinite}
 .ny-prop{transform-box:fill-box;transform-origin:50% 50%;animation:nyprop .12s linear infinite alternate}
 @keyframes nyprop{0%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
-@keyframes wallfly{0%{transform:translate(-1000px,15px)}4.056%{transform:translate(1920px,15px)}100%{transform:translate(1920px,15px)}}
+@keyframes wallfly{0%{transform:translate(-1040px,15px)}4.167%{transform:translate(1960px,15px)}100%{transform:translate(1960px,15px)}}
 .xm-sleigh,.ny-plane,.vd-cupid,.sp-fly{will-change:transform;backface-visibility:hidden}
 .xm-sleigh *,.ny-plane *,.vd-cupid *,.sp-fly *{animation:none!important}
-.season-ny{background:#88D7E3!important}
+.season-ny{background:#79D2E0!important}
 </style>
 <style>
 :root{color-scheme:only light}
@@ -335,6 +335,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EAF8FA}
                 : (d.getMonth()===1 && d.getDate()<=14) ? 'season-vd'
                 : (d.getMonth()===2 && d.getDate()<=17) ? 'season-sp' : '';
     var root=st.firstElementChild; if(cls && root) root.classList.add(cls);
+    // The margin around the menu (from ?fit) takes the theme's background colour, so no border shows.
+    if(root){ var rs=getComputedStyle(root), c=rs.backgroundColor, g=rs.backgroundImage, de=document.documentElement;
+      if(c && c!=='transparent' && c!=='rgba(0, 0, 0, 0)'){ de.style.background=c; document.body.style.background=c; }
+      if(g && g!=='none'){ de.style.background=g; de.style.backgroundSize='100% 100%'; document.body.style.background='transparent'; } }
   })();
   // Scheduled removals: anything with data-until="YYYY-MM-DD" disappears from that date (e.g. NEW badges).
   [].forEach.call(document.querySelectorAll('[data-until]'), function(e){
