@@ -3,7 +3,7 @@ Permanent rows: regular menus (M1-6) + one row per season the live designs suppo
   (T Thanksgiving, X Christmas, N New Year, W Winter - a season appears once M1 has its preview switch).
 Drafts: base drafts D1-6 (local only, not shown on the canvas) + one row per affected look,
   listed in sweetshop/drafts.json as [prefix, previewProp, row note]. No D files -> "Drafts – none".
-Run from the scratchpad folder: python3 -I tools/seasoncopies.py"""
+Run from the work folder: python3 -I tools/seasoncopies.py"""
 import json, os, re
 d = 'sweetshop/project/'
 M = [('M1-IceCream', 'Ice Cream'), ('M2-Sundaes', 'Specialty Sundaes'), ('M3-Treats', 'Treats'),
