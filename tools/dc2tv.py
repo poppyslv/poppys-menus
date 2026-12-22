@@ -104,6 +104,10 @@ html,body{{margin:0;height:100%;overflow:hidden;background:{bg}}}
                 : (d.getMonth()===1 && d.getDate()<=14) ? 'season-vd'
                 : (d.getMonth()===2 && d.getDate()<=17) ? 'season-sp' : '';
     var root=st.firstElementChild; if(cls && root) root.classList.add(cls);
+    // The margin around the menu (from ?fit) takes the theme's background colour, so no border shows.
+    if(root){{ var rs=getComputedStyle(root), c=rs.backgroundColor, g=rs.backgroundImage, de=document.documentElement;
+      if(c && c!=='transparent' && c!=='rgba(0, 0, 0, 0)'){{ de.style.background=c; document.body.style.background=c; }}
+      if(g && g!=='none'){{ de.style.background=g; de.style.backgroundSize='100% 100%'; document.body.style.background='transparent'; }} }}
   }})();
   // Scheduled removals: anything with data-until="YYYY-MM-DD" disappears from that date (e.g. NEW badges).
   [].forEach.call(document.querySelectorAll('[data-until]'), function(e){{
