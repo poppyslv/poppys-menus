@@ -1,0 +1,582 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "M1-IceCream.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 1 – Ice Cream"
+  },
+  "M2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 2 – Specialty Sundaes"
+  },
+  "M3-Treats.dc.html": {
+   "x": 4000,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 3 – Treats"
+  },
+  "M4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 4 – Ice Cream Cakes"
+  },
+  "M5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 5 – Hot Stuff"
+  },
+  "M6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 260,
+   "w": 1920,
+   "h": 1080,
+   "title": "TV 6 – Drinks"
+  },
+  "T1-IceCream.dc.html": {
+   "x": 0,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 1 Ice Cream"
+  },
+  "T2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 2 Specialty Sundaes"
+  },
+  "T3-Treats.dc.html": {
+   "x": 4000,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 3 Treats"
+  },
+  "T4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 4 Ice Cream Cakes"
+  },
+  "T5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 5 Hot Stuff"
+  },
+  "T6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 1860,
+   "w": 1920,
+   "h": 1080,
+   "title": "Thanksgiving – TV 6 Drinks"
+  },
+  "X1-IceCream.dc.html": {
+   "x": 0,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 1 Ice Cream"
+  },
+  "X2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 2 Specialty Sundaes"
+  },
+  "X3-Treats.dc.html": {
+   "x": 4000,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 3 Treats"
+  },
+  "X4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 4 Ice Cream Cakes"
+  },
+  "X5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 5 Hot Stuff"
+  },
+  "X6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 3460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Christmas – TV 6 Drinks"
+  },
+  "N1-IceCream.dc.html": {
+   "x": 0,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 1 Ice Cream"
+  },
+  "N2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 2 Specialty Sundaes"
+  },
+  "N3-Treats.dc.html": {
+   "x": 4000,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 3 Treats"
+  },
+  "N4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 4 Ice Cream Cakes"
+  },
+  "N5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 5 Hot Stuff"
+  },
+  "N6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 5060,
+   "w": 1920,
+   "h": 1080,
+   "title": "New Year – TV 6 Drinks"
+  },
+  "W1-IceCream.dc.html": {
+   "x": 0,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 1 Ice Cream"
+  },
+  "W2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 2 Specialty Sundaes"
+  },
+  "W3-Treats.dc.html": {
+   "x": 4000,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 3 Treats"
+  },
+  "W4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 4 Ice Cream Cakes"
+  },
+  "W5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 5 Hot Stuff"
+  },
+  "W6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 6660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Winter – TV 6 Drinks"
+  },
+  "V1-IceCream.dc.html": {
+   "x": 0,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 1 Ice Cream"
+  },
+  "V2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 2 Specialty Sundaes"
+  },
+  "V3-Treats.dc.html": {
+   "x": 4000,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 3 Treats"
+  },
+  "V4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 4 Ice Cream Cakes"
+  },
+  "V5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 5 Hot Stuff"
+  },
+  "V6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 8260,
+   "w": 1920,
+   "h": 1080,
+   "title": "Valentine – TV 6 Drinks"
+  },
+  "P1-IceCream.dc.html": {
+   "x": 0,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 1 Ice Cream"
+  },
+  "P2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 2 Specialty Sundaes"
+  },
+  "P3-Treats.dc.html": {
+   "x": 4000,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 3 Treats"
+  },
+  "P4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 4 Ice Cream Cakes"
+  },
+  "P5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 5 Hot Stuff"
+  },
+  "P6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 9860,
+   "w": 1920,
+   "h": 1080,
+   "title": "St Patrick – TV 6 Drinks"
+  },
+  "D1-IceCream.dc.html": {
+   "x": 0,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 1 Ice Cream"
+  },
+  "D2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 2 Specialty Sundaes"
+  },
+  "D3-Treats.dc.html": {
+   "x": 4000,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 3 Treats"
+  },
+  "D4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 4 Ice Cream Cakes"
+  },
+  "D5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 5 Hot Stuff"
+  },
+  "D6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 11460,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft – TV 6 Drinks"
+  },
+  "DN1-IceCream.dc.html": {
+   "x": 0,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 1 Ice Cream"
+  },
+  "DN2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 2 Specialty Sundaes"
+  },
+  "DN3-Treats.dc.html": {
+   "x": 4000,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 3 Treats"
+  },
+  "DN4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 4 Ice Cream Cakes"
+  },
+  "DN5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 5 Hot Stuff"
+  },
+  "DN6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 13060,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft New Year – TV 6 Drinks"
+  },
+  "DW1-IceCream.dc.html": {
+   "x": 0,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 1 Ice Cream"
+  },
+  "DW2-Sundaes.dc.html": {
+   "x": 2000,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 2 Specialty Sundaes"
+  },
+  "DW3-Treats.dc.html": {
+   "x": 4000,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 3 Treats"
+  },
+  "DW4-Cakes.dc.html": {
+   "x": 6000,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 4 Ice Cream Cakes"
+  },
+  "DW5-HotFresh.dc.html": {
+   "x": 8000,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 5 Hot Stuff"
+  },
+  "DW6-Drinks.dc.html": {
+   "x": 10000,
+   "y": 14660,
+   "w": 1920,
+   "h": 1080,
+   "title": "Draft Winter – TV 6 Drinks"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-10-31T16:30:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "rowRegular",
+  "rowThanksgiving",
+  "rowChristmas",
+  "rowNewYear",
+  "rowWinter",
+  "rowValentine",
+  "rowStPatrick",
+  "rowDrafts",
+  "rowDraftsDN",
+  "rowDraftsDW"
+ ],
+ "notes": {
+  "rowRegular": {
+   "x": 0,
+   "y": 0,
+   "text": "Regular menus – TVs 1 to 6, left to right (all year)",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowThanksgiving": {
+   "x": 0,
+   "y": 1600,
+   "text": "Thanksgiving – automatic Nov 1 to Thanksgiving Day",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowChristmas": {
+   "x": 0,
+   "y": 3200,
+   "text": "Christmas – automatic from the day after Thanksgiving to Dec 19",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowNewYear": {
+   "x": 0,
+   "y": 4800,
+   "text": "New Year – automatic Dec 20 to Jan 10",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowWinter": {
+   "x": 0,
+   "y": 6400,
+   "text": "Winter Wonderland – automatic Jan 11 to Jan 31",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowValentine": {
+   "x": 0,
+   "y": 8000,
+   "text": "Valentine’s Day – automatic Feb 1 to Feb 14",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowStPatrick": {
+   "x": 0,
+   "y": 9600,
+   "text": "St Patrick’s Day – automatic Mar 1 to Mar 17",
+   "kind": "title1",
+   "maxW": 11920
+  },
+  "rowDrafts": {
+   "x": 0,
+   "y": 11200,
+   "kind": "title1",
+   "maxW": 11920,
+   "text": "Drafts (NOT on the TVs yet): Regular look on the darker blue; Screen 1 without Cake Slice and the two box titles, Waffle Cone, rows lined up. Say GL to make it live."
+  },
+  "rowDraftsDN": {
+   "x": 0,
+   "y": 12800,
+   "kind": "title1",
+   "maxW": 11920,
+   "text": "Drafts – New Year look"
+  },
+  "rowDraftsDW": {
+   "x": 0,
+   "y": 14400,
+   "kind": "title1",
+   "maxW": 11920,
+   "text": "Drafts – Winter Wonderland look"
+  }
+ },
+ "order": [
+  "M1-IceCream.dc.html",
+  "M2-Sundaes.dc.html",
+  "M3-Treats.dc.html",
+  "M4-Cakes.dc.html",
+  "M5-HotFresh.dc.html",
+  "M6-Drinks.dc.html",
+  "T1-IceCream.dc.html",
+  "T2-Sundaes.dc.html",
+  "T3-Treats.dc.html",
+  "T4-Cakes.dc.html",
+  "T5-HotFresh.dc.html",
+  "T6-Drinks.dc.html",
+  "X1-IceCream.dc.html",
+  "X2-Sundaes.dc.html",
+  "X3-Treats.dc.html",
+  "X4-Cakes.dc.html",
+  "X5-HotFresh.dc.html",
+  "X6-Drinks.dc.html",
+  "N1-IceCream.dc.html",
+  "N2-Sundaes.dc.html",
+  "N3-Treats.dc.html",
+  "N4-Cakes.dc.html",
+  "N5-HotFresh.dc.html",
+  "N6-Drinks.dc.html",
+  "W1-IceCream.dc.html",
+  "W2-Sundaes.dc.html",
+  "W3-Treats.dc.html",
+  "W4-Cakes.dc.html",
+  "W5-HotFresh.dc.html",
+  "W6-Drinks.dc.html",
+  "V1-IceCream.dc.html",
+  "V2-Sundaes.dc.html",
+  "V3-Treats.dc.html",
+  "V4-Cakes.dc.html",
+  "V5-HotFresh.dc.html",
+  "V6-Drinks.dc.html",
+  "P1-IceCream.dc.html",
+  "P2-Sundaes.dc.html",
+  "P3-Treats.dc.html",
+  "P4-Cakes.dc.html",
+  "P5-HotFresh.dc.html",
+  "P6-Drinks.dc.html",
+  "D1-IceCream.dc.html",
+  "D2-Sundaes.dc.html",
+  "D3-Treats.dc.html",
+  "D4-Cakes.dc.html",
+  "D5-HotFresh.dc.html",
+  "D6-Drinks.dc.html",
+  "DN1-IceCream.dc.html",
+  "DN2-Sundaes.dc.html",
+  "DN3-Treats.dc.html",
+  "DN4-Cakes.dc.html",
+  "DN5-HotFresh.dc.html",
+  "DN6-Drinks.dc.html",
+  "DW1-IceCream.dc.html",
+  "DW2-Sundaes.dc.html",
+  "DW3-Treats.dc.html",
+  "DW4-Cakes.dc.html",
+  "DW5-HotFresh.dc.html",
+  "DW6-Drinks.dc.html"
+ ],
+ "pages": [],
+ "title": "Poppy's Menu Boards – Sweet Shop"
+}

@@ -39,6 +39,8 @@ BLOBS['6b78744070a567a42506062879d9d1bf']='yopup.webp'
 
 BLOBS['be4bb605f85ec7385ab50e393ab089c9']='affogato.webp'
 
+BLOBS['4bae83d7b71352e07bd6c6a72ce8a76b']='cake-slice-cookies-n-cream.webp'
+
 src, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
 prefix = sys.argv[4] if len(sys.argv) > 4 else '../images/'
 html = open(src, encoding='utf-8').read()
