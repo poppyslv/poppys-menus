@@ -199,17 +199,18 @@ article:nth-of-type(2)::after{animation-delay:.7s}article:nth-of-type(3)::after{
 .xm-sleigh,.ny-plane,.vd-cupid,.sp-fly{will-change:transform;backface-visibility:hidden}
 .xm-sleigh *,.ny-plane *,.vd-cupid *,.sp-fly *{animation:none!important}
 .season-ny{background:#79D2E0!important}
+.season-tg,.season-xmas{background:#EAF8FA!important}
 </style>
 <style>
 :root{color-scheme:only light}
-html,body{margin:0;height:100%;overflow:hidden;background:#EAF8FA}
+html,body{margin:0;height:100%;overflow:hidden;background:#79D2E0}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;transform:translate(-50%,-50%) scale(.5)}
 @media (prefers-reduced-motion: reduce){.motion-on *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
-<div class="" style="width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; position: relative; background: #EAF8FA; padding: 28px 48px 44px; display: flex; flex-direction: column; gap: 22px; font-family: 'Nunito', sans-serif; color: #2E3192">
+<div class="" style="width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; position: relative; background: #79D2E0; padding: 28px 48px 44px; display: flex; flex-direction: column; gap: 22px; font-family: 'Nunito', sans-serif; color: #2E3192">
 
 <header style="height: 140px; display: flex; align-items: center; justify-content: space-between">
 <img src="../images/poppys-logo.png" alt="Poppy's Frozen Yogurt and Ice Cream" style="height: 124px; width: 355px; object-fit: contain">
@@ -327,7 +328,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EAF8FA}
   // ?season=tg / xmas / ny / winter / valentine / stpatricks / off to force.
   (function(){
     var d=new Date(), first=new Date(d.getFullYear(),10,1).getDay(), tday=1+((4-first+7)%7)+21;
-    var q=(location.search.match(/season=([a-z]+)/)||[])[1]||'winter'; /* TEST: Winter Wonderland forced - remove after testing */
+    var q=(location.search.match(/season=([a-z]+)/)||[])[1];
     var cls = q ? (q==='tg' ? 'season-tg' : q==='xmas' ? 'season-xmas' : q==='ny' ? 'season-ny' : q==='winter' ? 'season-ww' : q==='valentine' ? 'season-vd' : q==='stpatricks' ? 'season-sp' : '')
                 : (d.getMonth()===10 && d.getDate()<=tday) ? 'season-tg'
                 : ((d.getMonth()===10 && d.getDate()>tday) || (d.getMonth()===11 && d.getDate()<=19)) ? 'season-xmas'
