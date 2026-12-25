@@ -5,7 +5,7 @@ f=glob.glob('sweetshop/project/D2-*.dc.html')[0]; s=open(f).read()
 NUT='<svg viewBox="0 0 24 34" width="18" height="26" style="vertical-align: -5px; margin-left: 6px" aria-label="contains nuts"><path d="M12 2c6 0 9 4 8 9-1 3-3 4-3 6s2 3 3 6c1 5-3 9-8 9s-9-4-8-9c1-3 3-4 3-6s-2-3-3-6C3 6 6 2 12 2z" fill="#C98B4B" stroke="#8A5A2B" stroke-width="2"/><path d="M8 9h3M13 12h3M8 23h3M13 26h3" stroke="#8A5A2B" stroke-width="1.6" stroke-linecap="round"/></svg>'
 D={'Spicy Mexican':('Sweet, tangy &amp; a little spicy. A fiesta in a cup!',0),
 'Traditional Banana Split':('The classic! Three ice creams on a banana with all the toppings.',1),
-'Bananarama':("A banana lover&#8217;s dream with crunchy toffee &amp; gooey caramel.",0),
+'Bananarama':("A banana lover&#8217;s dream with crunchy toffee &amp; gooey caramel.",1),
 'Cookie Monster':('Oreo overload! Cookies n cream piled high with cookies.',0),
 'Mint Fudge Brownie':('Cool mint meets rich, fudgy brownie.',0),
 'Strawberry Bliss':('Light, fruity &amp; bursting with strawberry, boba included!',0),
