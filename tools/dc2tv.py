@@ -44,6 +44,7 @@ BLOBS['9d8c47615febe347deb62ba0cfe4f09e']='drink-dole-float.webp'
 BLOBS['b6bce9b11487bfe736bb540c7992e7c9']='drink-tropical-sunshine.webp'
 BLOBS['ecc6ffa1514c62cf1db4ea69367d8c3b']='drink-milkshake.webp'
 BLOBS['155de89a180e9c95e13c1badb331891d']='drink-root-beer-float.webp'
+BLOBS['ad116d318e3bf2de0403f0fcbfa003f9']='drink-tropical-sunshine-2.webp'
 
 src, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
 prefix = sys.argv[4] if len(sys.argv) > 4 else '../images/'
